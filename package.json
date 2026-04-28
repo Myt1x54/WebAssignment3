@@ -1,0 +1,43 @@
+{
+  "name": "property-dealer-crm",
+  "version": "1.0.0",
+  "description": "Property Dealer CRM System using Next.js and MongoDB",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^14.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "mongoose": "^7.5.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "axios": "^1.5.0",
+    "socket.io": "^4.7.0",
+    "socket.io-client": "^4.7.0",
+    "nodemailer": "^6.9.5",
+    "dotenv": "^16.3.1",
+    "tailwindcss": "^3.3.4",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "clsx": "^2.0.0",
+    "zustand": "^4.4.1",
+    "react-hot-toast": "^2.4.1",
+    "date-fns": "^2.30.0",
+    "recharts": "^2.10.0",
+    "xlsx": "^0.18.5",
+    "jspdf": "^2.5.1",
+    "next-auth": "^4.24.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "@types/node": "^20.5.9",
+    "@types/react": "^18.2.31",
+    "@types/react-dom": "^18.2.14",
+    "eslint": "^8.50.0",
+    "eslint-config-next": "^14.0.0"
+  }
+}

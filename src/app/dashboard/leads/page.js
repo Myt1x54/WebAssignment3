@@ -86,9 +86,11 @@ export default function LeadsPage() {
           <h1 className="text-3xl font-bold text-gray-800">
             {user.role === 'admin' ? 'All Leads' : 'My Leads'}
           </h1>
-          <Link href="/dashboard/leads/create" className="btn btn-primary">
-            + New Lead
-          </Link>
+          {user.role === 'admin' && (
+            <Link href="/dashboard/leads/create" className="btn btn-primary">
+              + New Lead
+            </Link>
+          )}
         </div>
 
         {/* Filters */}

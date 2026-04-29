@@ -25,6 +25,9 @@ export default function LeadDetailPage() {
   const [assigningTo, setAssigningTo] = useState('');
   const [agents, setAgents] = useState([]);
   const [showAssignModal, setShowAssignModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const canEditLead = user?.role === 'admin' || user?.role === 'agent';
+  const canManageFollowUp = user?.role === 'admin' || user?.role === 'agent';
 
   useEffect(() => {
     const userData = JSON.parse(localStorage.getItem('user') || '{}');
@@ -47,12 +50,15 @@ export default function LeadDetailPage() {
         headers: { Authorization: `Bearer ${token}` },
       });
 
+      setErrorMessage('');
       setLead(response.data.data.lead);
       setActivities(response.data.data.activities);
       setNewStatus(response.data.data.lead.status);
       setNewNotes(response.data.data.lead.notes);
       setFollowUpDate(response.data.data.lead.followUpDate?.split('T')[0] || '');
     } catch (error) {
+      const apiMessage = error.response?.data?.error || 'Failed to fetch lead';
+      setErrorMessage(apiMessage);
       toast.error('Failed to fetch lead');
       console.error(error);
     } finally {
@@ -193,7 +199,9 @@ export default function LeadDetailPage() {
   if (!lead) {
     return (
       <div className="text-center">
-        <p className="text-red-600 text-lg">Lead not found</p>
+        <p className="text-red-600 text-lg">
+          {errorMessage || 'Lead not found'}
+        </p>
         <Link href="/dashboard/leads" className="btn btn-primary mt-4">
           Back to Leads
         </Link>
@@ -302,7 +310,7 @@ export default function LeadDetailPage() {
                       <span className="badge badge-info">
                         {lead.status.charAt(0).toUpperCase() + lead.status.slice(1)}
                       </span>
-                      {user?.role === 'agent' && (
+                      {canEditLead && (
                         <button
                           onClick={() => setEditingStatus(true)}
                           className="text-blue-600 hover:underline text-sm font-medium"
@@ -346,7 +354,7 @@ export default function LeadDetailPage() {
                   ) : (
                     <div className="flex items-start justify-between">
                       <p className="text-gray-700">{lead.notes || 'No notes yet'}</p>
-                      {user?.role === 'agent' && (
+                      {canEditLead && (
                         <button
                           onClick={() => setEditingNotes(true)}
                           className="text-blue-600 hover:underline text-sm font-medium whitespace-nowrap ml-4"
@@ -457,7 +465,7 @@ export default function LeadDetailPage() {
               ) : (
                 <p className="text-sm text-gray-500 mb-4">No follow-up scheduled</p>
               )}
-              {user?.role === 'agent' && (
+              {canManageFollowUp && (
                 <button
                   onClick={() => setShowFollowUpModal(true)}
                   className="btn btn-primary w-full mt-4"

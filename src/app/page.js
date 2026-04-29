@@ -1,19 +1,28 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 export default function HomePage() {
   const router = useRouter();
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) {
       const user = JSON.parse(localStorage.getItem('user') || '{}');
       router.push(user.role === 'admin' ? '/dashboard/admin' : '/dashboard/agent');
+      return;
     }
+
+    setIsMounted(true);
   }, [router]);
+
+  // Keep server and first client render identical to avoid hydration mismatch.
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">

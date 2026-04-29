@@ -81,6 +81,14 @@ export async function POST(req) {
       );
     }
 
+    // Only admin can create leads
+    if (auth.user.role !== 'admin') {
+      return NextResponse.json(
+        { error: 'Only admins can create leads' },
+        { status: 403 }
+      );
+    }
+
     await connectDB();
     const body = await req.json();
 

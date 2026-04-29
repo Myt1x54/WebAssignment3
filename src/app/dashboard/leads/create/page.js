@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
@@ -8,6 +8,7 @@ import toast, { Toaster } from 'react-hot-toast';
 export default function CreateLeadPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -18,6 +19,18 @@ export default function CreateLeadPage() {
     notes: '',
     tags: '',
   });
+
+  useEffect(() => {
+    const userData = JSON.parse(localStorage.getItem('user') || '{}');
+    setUser(userData);
+    
+    // Redirect agents to leads list
+    if (userData.role === 'agent') {
+      router.push('/dashboard/leads');
+      toast.error('Only admins can create leads');
+      return;
+    }
+  }, [router]);
 
   const handleChange = (e) => {
     setFormData({

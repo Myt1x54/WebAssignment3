@@ -25,7 +25,11 @@ export async function GET(req, { params }) {
     }
 
     // Check permissions
-    if (auth.user.role === 'agent' && lead.assignedTo?.toString() !== auth.user.id) {
+    const assignedToId = lead.assignedTo?._id
+      ? lead.assignedTo._id.toString()
+      : lead.assignedTo?.toString();
+
+    if (auth.user.role === 'agent' && assignedToId !== auth.user.id) {
       return NextResponse.json(
         { error: 'You do not have permission to view this lead' },
         { status: 403 }
@@ -77,7 +81,11 @@ export async function PUT(req, { params }) {
     }
 
     // Check permissions
-    if (auth.user.role === 'agent' && lead.assignedTo?.toString() !== auth.user.id) {
+    const assignedToId = lead.assignedTo?._id
+      ? lead.assignedTo._id.toString()
+      : lead.assignedTo?.toString();
+
+    if (auth.user.role === 'agent' && assignedToId !== auth.user.id) {
       return NextResponse.json(
         { error: 'You do not have permission to update this lead' },
         { status: 403 }

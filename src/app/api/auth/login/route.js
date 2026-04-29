@@ -52,6 +52,21 @@ export async function POST(req) {
     );
   } catch (error) {
     console.error('Login error:', error);
+
+    if (error.message?.includes('MONGODB_URI')) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: 500 }
+      );
+    }
+
+    if (error.name === 'MongooseServerSelectionError') {
+      return NextResponse.json(
+        { error: 'Could not connect to MongoDB. Check your MONGODB_URI, internet connection, and MongoDB Atlas IP access list.' },
+        { status: 503 }
+      );
+    }
+
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

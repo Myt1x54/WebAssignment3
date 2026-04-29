@@ -57,6 +57,7 @@ export default function DashboardLayout({ children }) {
     ? [
         { label: 'Dashboard', href: '/dashboard/admin', icon: '📊' },
         { label: 'Leads', href: '/dashboard/leads', icon: '👥' },
+        { label: 'Follow-ups', href: '/dashboard/followups', icon: '⏰' },
         { label: 'Analytics', href: '/dashboard/analytics', icon: '📈' },
         { label: 'Users', href: '/dashboard/users', icon: '👨‍💼' },
       ]

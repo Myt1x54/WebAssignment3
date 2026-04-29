@@ -18,15 +18,16 @@ export async function GET(req) {
     const now = new Date();
     const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
-    // Build filter
-    let filter = {
+    // Fetch all leads that are relevant to follow-ups:
+    // overdue, pending future follow-ups, or inactive leads.
+    const filter = {
       $or: [
-        { followUpDate: { $lt: now } }, // Overdue follow-ups
-        { lastContactedAt: { $lt: sevenDaysAgo } }, // No activity for 7 days
+        { followUpDate: { $exists: true, $ne: null } },
+        { lastContactedAt: { $lt: sevenDaysAgo } },
       ],
     };
 
-    // If agent, only show their leads
+    // If agent, only show their assigned leads
     if (auth.user.role === 'agent') {
       filter.assignedTo = auth.user.id;
     }
